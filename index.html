@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>毛孩樂園動物醫院</title>
+    <style>
+        /* CSS 變數：建立青春活力的色彩計畫 */
+        :root {
+            --primary: #FF6B6B;     /* 活力珊瑚紅 */
+            --secondary: #4ECDC4;   /* 清新薄荷綠 */
+            --accent: #FFE66D;      /* 陽光黃 */
+            --text-dark: #2F3542;   /* 深灰字體 */
+            --bg-light: #F9FAFB;    /* 淺灰背景 */
+            --nav-bg: #ffffff;      /* 導覽列白底 */
+            --paws-color: #4a3b52;  /* 腳印深紫 */
+        }
+
+        /* 基礎設定 */
+        body {
+            font-family: 'Nunito', 'Noto Sans TC', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* ====================
+           導覽列 (Responsive)
+           ==================== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--nav-bg);
+            padding: 1rem 5%;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .logo .paws {
+            font-size: 1.5rem;
+            color: var(--paws-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 700;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* 漢堡選單按鈕預設隱藏 */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 21px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .menu-toggle .bar {
+            height: 3px;
+            width: 100%;
+            background-color: var(--text-dark);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        /* 響應式：手機版導覽列 (< 768px) */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--nav-bg);
+                flex-direction: column;
+                align-items: center;
+                gap: 0;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.4s ease-in-out;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.05);
+            }
+
+            .nav-links a {
+                padding: 1rem;
+                width: 100%;
+                text-align: center;
+                border-top: 1px solid #f1f1f1;
+            }
+
+            .nav-links.active {
+                max-height: 300px; /* 足夠展開的高度 */
+            }
+
+            /* 漢堡變 X 動畫 */
+            .menu-toggle.active .bar:nth-child(1) {
+                transform: translateY(9px) rotate(45deg);
+            }
+            .menu-toggle.active .bar:nth-child(2) {
+                opacity: 0;
+            }
+            .menu-toggle.active .bar:nth-child(3) {
+                transform: translateY(-9px) rotate(-45deg);
+            }
+        }
+
+        /* ====================
+           主視覺與內容區塊
+           ==================== */
+        .hero {
+            background: linear-gradient(135deg, var(--secondary) 0%, #88D49E 100%);
+            color: white;
+            text-align: center;
+            padding: 6rem 2rem;
+            border-bottom-left-radius: 80px;
+            border-bottom-right-radius: 80px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+        }
+
+        .btn {
+            background-color: var(--accent);
+            color: var(--text-dark);
+            padding: 12px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 900;
+            font-size: 1.2rem;
+            box-shadow: 0 6px 0px #E5C352;
+            transition: all 0.1s ease;
+            display: inline-block;
+        }
+
+        .btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 0px 0px #E5C352;
+        }
+
+        .services {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            padding: 5rem 5%;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: white;
+            padding: 2.5rem 2rem;
+            border-radius: 30px;
+            width: 280px;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+            border-top: 6px solid var(--primary);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .card:hover {
+            transform: translateY(-15px);
+            border-top-color: var(--secondary);
+        }
+
+        .card h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        /* ====================
+           頁尾
+           ==================== */
+        footer {
+            background-color: var(--text-dark);
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top-left-radius: 30px;
+            border-top-right-radius: 30px;
+            margin-top: 2rem;
+        }
+        
+        /* 響應式：手機版主視覺調整 */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero { border-bottom-left-radius: 40px; border-bottom-right-radius: 40px; padding: 4rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 響應式導覽列 -->
+    <header class="navbar">
+        <a href="#" class="logo">
+            <span class="paws">🐾</span> 毛孩樂園
+        </a>
+        
+        <button class="menu-toggle" id="menu-toggle" aria-label="開啟導覽選單">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+        
+        <nav class="nav-links" id="nav-links">
+            <a href="#about">關於我們</a>
+            <a href="#services">醫療服務</a>
+            <a href="#team">獸醫團隊</a>
+            <a href="#contact">線上掛號</a>
+        </nav>
+    </header>
+
+    <!-- 主視覺 -->
+    <section class="hero">
+        <h1>守護寶貝的健康與笑容！</h1>
+        <p>專業、熱情、充滿活力的醫療團隊，給毛孩最溫暖無壓力的看診體驗。</p>
+        <a href="#contact" class="btn">立即預約看診</a>
+    </section>
+
+    <!-- 服務項目 -->
+    <section class="services" id="services">
+        <div class="card">
+            <h2>🩺 一般門診</h2>
+            <p>涵蓋疫苗接種、晶片植入、預防醫學與內外科詳盡診療，全方位守護毛孩健康。</p>
+        </div>
+        <div class="card">
+            <h2>🦷 牙科護理</h2>
+            <p>引進專業洗牙設備與口腔X光，解決牙結石與牙周病，讓寶貝口氣清新。</p>
+        </div>
+        <div class="card">
+            <h2>🎾 復健與物理治療</h2>
+            <p>提供雷射治療、水中跑步機與專屬復健計畫，幫助高齡或術後毛孩恢復活力。</p>
+        </div>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer>
+        <p>📍 屏東縣潮州鎮 OOO 路 XX 號 | 📞 08-XXXXXXX</p>
+        <p>營業時間：週一至週六 09:00 - 21:00 (週日休診)</p>
+        <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.7;">© 2026 毛孩樂園動物醫院. All rights reserved.</p>
+    </footer>
+
+    <!-- 導覽列互動邏輯 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.getElementById('menu-toggle');
+            const navLinks = document.getElementById('nav-links');
+
+            menuToggle.addEventListener('click', () => {
+                menuToggle.classList.toggle('active');
+                navLinks.classList.toggle('active');
+            });
+            
+            // 點擊選單項目後自動收起選單 (提升手機版體驗)
+            const links = navLinks.querySelectorAll('a');
+            links.forEach(link => {
+                link.addEventListener('click', () => {
+                    menuToggle.classList.remove('active');
+                    navLinks.classList.remove('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
